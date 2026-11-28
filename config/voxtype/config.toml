@@ -1,22 +1,66 @@
+engine = "whisper"
 [hotkey]
 enabled = false
+key = "HOME"
+mode = "push_to_talk"
 
 [whisper]
 model = "large-v3-turbo"   # tiny, base, small, medium, large-v3, large-v3-turbo
 language = "en"     # Or "auto" for detection, or language code (es, fr, de, etc.)
 translate = false   # Translate non-English speech to English
+mode = "local"
+flash_attention = false
+on_demand_loading = false
+gpu_isolation = false
 
 [output]
 mode = "type"       # "type", "clipboard", or "paste"
 fallback_to_clipboard = true
+auto_submit = false
+shift_enter_newlines = false
+pre_type_delay_ms = 0
 
 [output.notification]
 on_recording_start = true   # Notify when PTT activates
 on_recording_stop = true    # Notify when transcribing
 on_transcription = true     # Show transcribed text
+show_engine_icon = false
 
 [audio]
 # device = "clean-mic-line-out"  # Or specific device from `pactl list sources short`
 device = "pipewire" # after running `pactl set-default-source clean-mic-line-out` once, bug: https://github.com/peteonrails/voxtype/issues/564 (don't forget to daemon reload)
 sample_rate = 16000
-max_duration_secs = 120
+max_duration_secs = 180
+keep_failed_recordings = true
+pause_media = false
+duck_media = false
+duck_media_volume_percent = 34
+duck_media_fade_ms = 150
+
+[audio.feedback]
+enabled = false
+theme = "default"
+volume = 0.7
+
+[vad]
+enabled = false
+backend = "auto"
+threshold = 0.5
+
+[osd]
+enabled = true
+frontend = "auto"
+style = "default"
+layout = "compact"
+position = "bottom-center"
+width_px = 400
+height_px = 48
+margin_px = 24
+top_margin = 0.85
+opacity = 0.95
+waveform_window_secs = 3.0
+peak_decay_db_per_sec = 6.0
+waveform_gain = 10.0
+
+[status]
+icon_theme = "emoji"
