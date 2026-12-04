@@ -40,7 +40,8 @@ return {
                 "jsonls",
                 "helm_ls",
                 "lua_ls",
-                "jdtls",
+                -- "jdtls",
+                -- "kotlin_lsp", (do not uncomment, the kotlin plugin requires the LSP to not autostart)
             }
             local capabilities = vim.tbl_deep_extend(
                 "force",
@@ -48,7 +49,9 @@ return {
                 vim.lsp.protocol.make_client_capabilities(),
                 cmp_lsp.default_capabilities())
 
-            require("fidget").setup({})
+            require("fidget").setup({
+                notification = { override_vim_notify = true },
+            })
             require("mason").setup()
 
             -----------------------------------------------------------------
@@ -106,6 +109,11 @@ return {
                         },
                     },
                 },
+            })
+
+            vim.lsp.config("marksman", {
+                root_markers = {},
+                workspace_required = false,
             })
 
             vim.lsp.config("tailwindcss", {
